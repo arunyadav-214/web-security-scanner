@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Security Scan Report</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#18243a;font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#101c36;color:white;padding:48px 24px 68px}.wrap{max-width:1060px;margin:auto}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;color:#91baff;text-transform:uppercase}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:10px 0}header p{color:#c5d2e7;margin:0;overflow-wrap:anywhere}
+main{max-width:1060px;margin:-39px auto 0;padding:0 24px 48px}.panel,.finding,.empty{background:white;border:1px solid #e0e7f0;border-radius:14px;box-shadow:0 6px 25px #1d355710}
+.panel{padding:22px;margin-bottom:24px}.meta{display:flex;flex-wrap:wrap;gap:24px;margin-bottom:20px}.meta div{min-width:140px;flex:1;overflow-wrap:anywhere}
+.label{display:block;color:#65748b;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.stat{background:#f5f7fb;border-radius:10px;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;text-transform:capitalize;color:#526176}
+.stat strong{font-size:22px;color:#18243a}.stat.high strong{color:#bd3443}.stat.medium strong{color:#ad6600}.stat.low strong{color:#285db9}
+.heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px}h2{font-size:21px;margin:0 0 14px}.muted{color:#697990}
+.findings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}.finding{padding:20px;overflow-wrap:anywhere}
+.finding-top{display:flex;justify-content:space-between;align-items:center}.number{color:#98a5b7;font-size:12px;font-weight:700}.tag{font-size:11px;letter-spacing:.06em;font-weight:800;border-radius:99px;padding:4px 9px;background:#eef1f5;color:#536176}
+.tag.high{background:#fff0f0;color:#a62d3d}.tag.medium{background:#fff5df;color:#865200}.tag.low{background:#eaf1ff;color:#2859aa}
+h3{font-size:17px;line-height:1.3;margin:13px 0 7px}.finding p{margin:0;color:#536176}.recommendation{margin-top:15px;padding-top:14px;border-top:1px solid #edf0f5}
+.recommendation b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#526176;margin-bottom:4px}.empty{padding:20px;color:#536176}
+footer{color:#6b7890;margin-top:25px;font-size:13px}
+@media print{body{background:white}header{padding:20px;color:#18243a;background:white}header p,.eyebrow{color:#526176}main{margin:0;padding:0}.panel,.finding{box-shadow:none;break-inside:avoid}}
+</style></head><body><header><div class="wrap"><div class="eyebrow">Passive configuration review</div><h1>Web Security Scan Report</h1><p>https://example.test</p></div></header>
+<main><section class="panel" aria-label="Scan summary"><div class="meta">
+<div><span class="label">Final URL</span>https://example.test</div><div><span class="label">HTTP status</span>200</div><div><span class="label">Total findings</span>9</div></div>
+<div class="stats"><div class="stat high"><span>High</span><strong>0</strong></div><div class="stat medium"><span>Medium</span><strong>5</strong></div><div class="stat low"><span>Low</span><strong>4</strong></div><div class="stat info"><span>Info</span><strong>0</strong></div></div></section>
+<section class="panel" aria-label="TLS inspection"><h2>TLS inspection</h2><p>TLS certificate inspection was not requested.</p><span class="muted">This examines one connection; it does not enumerate all server configurations.</span></section>
+<div class="heading"><h2>Findings &amp; recommendations</h2><span class="muted">9 total</span></div>
+<section class="findings"><article class="finding"><div class="finding-top"><span class="tag medium">MEDIUM</span><span class="number">#01</span></div><h3>Missing Content-Security-Policy</h3><p>The Content-Security-Policy response header is absent or empty.</p><div class="recommendation"><b>Recommendation</b><p>Define a Content Security Policy appropriate for your application.</p></div></article>
+<article class="finding"><div class="finding-top"><span class="tag medium">MEDIUM</span><span class="number">#02</span></div><h3>Missing Strict-Transport-Security</h3><p>The Strict-Transport-Security response header is absent or empty.</p><div class="recommendation"><b>Recommendation</b><p>Configure HSTS after confirming the site is ready to use HTTPS consistently.</p></div></article>
+<article class="finding"><div class="finding-top"><span class="tag medium">MEDIUM</span><span class="number">#03</span></div><h3>Missing X-Content-Type-Options</h3><p>The X-Content-Type-Options response header is absent or empty.</p><div class="recommendation"><b>Recommendation</b><p>Set X-Content-Type-Options to nosniff.</p></div></article>
+<article class="finding"><div class="finding-top"><span class="tag low">LOW</span><span class="number">#04</span></div><h3>Missing X-Frame-Options</h3><p>The X-Frame-Options response header is absent or empty.</p><div class="recommendation"><b>Recommendation</b><p>Set X-Frame-Options to DENY or SAMEORIGIN, or use CSP frame-ancestors.</p></div></article>
+<article class="finding"><div class="finding-top"><span class="tag low">LOW</span><span class="number">#05</span></div><h3>Missing Referrer-Policy</h3><p>The Referrer-Policy response header is absent or empty.</p><div class="recommendation"><b>Recommendation</b><p>Choose a restrictive Referrer-Policy, such as strict-origin-when-cross-origin.</p></div></article>
+<article class="finding"><div class="finding-top"><span class="tag low">LOW</span><span class="number">#06</span></div><h3>Missing Permissions-Policy</h3><p>The Permissions-Policy response header is absent or empty.</p><div class="recommendation"><b>Recommendation</b><p>Set a Permissions-Policy to limit browser features your site does not need.</p></div></article>
+<article class="finding"><div class="finding-top"><span class="tag medium">MEDIUM</span><span class="number">#07</span></div><h3>Cookie missing Secure</h3><p>Cookie 1 does not have the Secure attribute.</p><div class="recommendation"><b>Recommendation</b><p>Set Secure for cookies sent over HTTPS.</p></div></article>
+<article class="finding"><div class="finding-top"><span class="tag medium">MEDIUM</span><span class="number">#08</span></div><h3>Cookie missing HttpOnly</h3><p>Cookie 1 does not have the HttpOnly attribute.</p><div class="recommendation"><b>Recommendation</b><p>Set HttpOnly for cookies that do not need access from JavaScript.</p></div></article>
+<article class="finding"><div class="finding-top"><span class="tag low">LOW</span><span class="number">#09</span></div><h3>Cookie missing SameSite</h3><p>Cookie 1 does not specify SameSite.</p><div class="recommendation"><b>Recommendation</b><p>Choose an appropriate SameSite value, normally Lax or Strict.</p></div></article></section>
+<footer>This report reviews selected response configuration settings. It is not a complete security assessment; verify findings in the context of the application.</footer></main></body></html>

@@ -1,0 +1,61 @@
+{
+  "url": "https://example.test",
+  "status": 200,
+  "findings": [
+    {
+      "severity": "medium",
+      "title": "Missing Content-Security-Policy",
+      "details": "The Content-Security-Policy response header is absent or empty.",
+      "recommendation": "Define a Content Security Policy appropriate for your application."
+    },
+    {
+      "severity": "medium",
+      "title": "Missing Strict-Transport-Security",
+      "details": "The Strict-Transport-Security response header is absent or empty.",
+      "recommendation": "Configure HSTS after confirming the site is ready to use HTTPS consistently."
+    },
+    {
+      "severity": "medium",
+      "title": "Missing X-Content-Type-Options",
+      "details": "The X-Content-Type-Options response header is absent or empty.",
+      "recommendation": "Set X-Content-Type-Options to nosniff."
+    },
+    {
+      "severity": "low",
+      "title": "Missing X-Frame-Options",
+      "details": "The X-Frame-Options response header is absent or empty.",
+      "recommendation": "Set X-Frame-Options to DENY or SAMEORIGIN, or use CSP frame-ancestors."
+    },
+    {
+      "severity": "low",
+      "title": "Missing Referrer-Policy",
+      "details": "The Referrer-Policy response header is absent or empty.",
+      "recommendation": "Choose a restrictive Referrer-Policy, such as strict-origin-when-cross-origin."
+    },
+    {
+      "severity": "low",
+      "title": "Missing Permissions-Policy",
+      "details": "The Permissions-Policy response header is absent or empty.",
+      "recommendation": "Set a Permissions-Policy to limit browser features your site does not need."
+    },
+    {
+      "severity": "medium",
+      "title": "Cookie missing Secure",
+      "details": "Cookie 1 does not have the Secure attribute.",
+      "recommendation": "Set Secure for cookies sent over HTTPS."
+    },
+    {
+      "severity": "medium",
+      "title": "Cookie missing HttpOnly",
+      "details": "Cookie 1 does not have the HttpOnly attribute.",
+      "recommendation": "Set HttpOnly for cookies that do not need access from JavaScript."
+    },
+    {
+      "severity": "low",
+      "title": "Cookie missing SameSite",
+      "details": "Cookie 1 does not specify SameSite.",
+      "recommendation": "Choose an appropriate SameSite value, normally Lax or Strict."
+    }
+  ],
+  "final_url": "https://example.test"
+}
